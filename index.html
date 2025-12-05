@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHROMATIC Gaming Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <!-- Space Invader Character -->
+    <svg class="space-invader" id="spaceInvader" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+        <rect fill="#00ffff" x="2" y="0" width="2" height="2"/>
+        <rect fill="#00ffff" x="10" y="0" width="2" height="2"/>
+        <rect fill="#00ffff" x="4" y="2" width="2" height="2"/>
+        <rect fill="#00ffff" x="8" y="2" width="2" height="2"/>
+        <rect fill="#00ffff" x="2" y="4" width="12" height="2"/>
+        <rect fill="#00ffff" x="0" y="6" width="4" height="2"/>
+        <rect fill="#00ffff" x="6" y="6" width="4" height="2"/>
+        <rect fill="#00ffff" x="12" y="6" width="4" height="2"/>
+        <rect fill="#00ffff" x="0" y="8" width="16" height="2"/>
+        <rect fill="#00ffff" x="2" y="10" width="2" height="2"/>
+        <rect fill="#00ffff" x="6" y="10" width="4" height="2"/>
+        <rect fill="#00ffff" x="12" y="10" width="2" height="2"/>
+        <rect fill="#00ffff" x="2" y="12" width="2" height="2"/>
+        <rect fill="#00ffff" x="12" y="12" width="2" height="2"/>
+        <rect fill="#00ffff" x="4" y="14" width="2" height="2"/>
+        <rect fill="#00ffff" x="10" y="14" width="2" height="2"/>
+    </svg>
+
+    <!-- Terminal Overlay -->
+    <div class="terminal-overlay" id="terminalOverlay">
+        <div class="terminal">
+            <div class="terminal-header">
+                <span>CHROMATIC TERMINAL v1.0</span>
+                <span class="terminal-close" id="terminalClose">×</span>
+            </div>
+            <div class="terminal-body">
+                <div class="terminal-output" id="terminalOutput">
+                    <div class="terminal-line terminal-success">
+                        ╔═══════════════════════════════════════════╗
+                    </div>
+                    <div class="terminal-line terminal-success">
+                        ║   WELCOME TO CHROMATIC GAMING SYSTEM     ║
+                    </div>
+                    <div class="terminal-line terminal-success">
+                        ╚═══════════════════════════════════════════╝
+                    </div>
+                    <div class="terminal-line" style="margin-top: 15px;">
+                        System initialized...
+                    </div>
+                    <div class="terminal-line">
+                        Games detected: [SNAKE]
+                    </div>
+                    <div class="terminal-line" style="margin-top: 10px; color: #ffff00;">
+                        ⚡ A mysterious character will appear in 30 seconds...
+                    </div>
+                    <div class="terminal-line" style="color: #ffff00;">
+                        Click on it to open this terminal and type "launch" to start!
+                    </div>
+                    <div class="terminal-line" style="color: #00ff00; margin-top: 10px;">
+                        Available commands: help | launch | about | clear
+                    </div>
+                </div>
+                <div class="terminal-input-line">
+                    <span class="terminal-prompt">guest@chromatic:~$</span>
+                    <input type="text" class="terminal-input" id="terminalInput" autocomplete="off" autofocus>
+                    <span class="cursor">_</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- Home Page -->
+        <div class="home-page" id="homePage">
+            <header>
+                <h1 class="neon-text">CHROMATIC</h1>
+                <p class="subtitle">◄ RETRO GAMING PORTAL ►</p>
+            </header>
+
+            <div class="hero-section">
+                <h2 class="hero-title">🕹️ WELCOME TO THE GOLDEN AGE 🕹️</h2>
+                <p class="hero-description">
+                    Step back into the era of pixel-perfect graphics, chiptune music, and arcade glory. 
+                    Where every game was a challenge, every high score a badge of honor, and every 
+                    quarter could change your life. This is where legends were born, one pixelated 
+                    adventure at a time.
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">👾</div>
+                    <div class="feature-title">Classic Arcade Vibes</div>
+                    <p class="feature-text">
+                        Experience the pure, unfiltered joy of retro gaming. Simple controls, 
+                        challenging gameplay, and endless replayability.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎮</div>
+                    <div class="feature-title">Nostalgic Design</div>
+                    <p class="feature-text">
+                        Relive the magic of handheld gaming devices with our authentic 
+                        retro-inspired interface and neon aesthetics.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-title">Instant Fun</div>
+                    <p class="feature-text">
+                        No downloads, no waiting. Just pure, instant gaming nostalgia 
+                        right in your browser.
+                    </p>
+                </div>
+            </div>
+
+            <footer>
+                <p>⚡ THE FUTURE IS RETRO ⚡</p>
+                <p style="margin-top: 10px; font-size: 0.8em;">© 2024 CHROMATIC GAMING</p>
+            </footer>
+        </div>
+
+        <!-- Game Page -->
+        <div class="game-page" id="gamePage">
+            <button class="back-button" id="backBtn">◄ BACK TO HOME</button>
+            
+            <div class="game-device">
+                <div class="device-header">MODRETRO</div>
+                
+                <div class="screen" id="screen">
+                    <div class="screen-content">
+                        <canvas id="gameCanvas"></canvas>
+                        <div class="tetris-placeholder" id="placeholder">
+                            <div>🐍</div>
+                            <div>SNAKE</div>
+                            <div class="click-hint">▼ CLICK TO START ▼</div>
+                        </div>
+                        <div class="game-over" id="gameOver">
+                            <div>GAME OVER</div>
+                            <div class="score-display" id="finalScore"></div>
+                            <div style="font-size: 0.6em; margin-top: 10px;">Click to restart</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <div class="dpad">
+                        <button class="dpad-btn dpad-up" id="btnUp">▲</button>
+                        <button class="dpad-btn dpad-left" id="btnLeft">◄</button>
+                        <button class="dpad-btn dpad-right" id="btnRight">►</button>
+                        <button class="dpad-btn dpad-down" id="btnDown">▼</button>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <div>
+                            <button class="action-btn btn-b">B</button>
+                            <button class="action-btn btn-a">A</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bottom-buttons">
+                    <button class="bottom-btn">SELECT</button>
+                </div>
+
+                <div class="stripe-decoration"></div>
+                
+                <div class="brand">
+                    CHROMATIC°
+                    <div class="edition">1st EDITION</div>
+                </div>
+            </div>
+
+            <footer>
+                <p>⚡ USE ARROW KEYS OR D-PAD TO CONTROL ⚡</p>
+                <p style="margin-top: 10px; font-size: 0.8em;">© 2024 CHROMATIC GAMING</p>
+            </footer>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+        
